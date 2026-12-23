@@ -9,6 +9,7 @@
  * @note        To correctly compile all the user needs to do is select the correct board in Arduino board manager. The
  *supported boards are:
  *              - Soldered NULA Mini ESP32C6
+ *              - Soldered NULA CAN ESP32S3 (also needs a second NULA CAN running NULA_CAN_Responder.ino)
  *
  * @note        A follower easyC device with an address 0x30 needs to be connected to the easyC port for the test to
  *succeed! This address can be modified below if needed.
@@ -33,6 +34,8 @@ const unsigned long wifiTimeoutMs = 20000; // 20 seconds by default
 #include "DeepSleepESP32-S3.hpp"
 #elif defined(ARDUINO_SOLDERED_NULA_DUAL_ESP32C5)
 #include "DualESP32-C5.hpp"
+#elif defined(ARDUINO_SOLDERED_NULA_CAN_ESP32S3)
+#include "CANESP32-S3.hpp"
 #elif defined(ARDUINO_SOLDERED_NULA_ETHERNET)
 #include "EthernetW55RP20.hpp"
 #elif defined(ARDUINO_SOLDERED_NULA_RP2350)
